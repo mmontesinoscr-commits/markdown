@@ -1,4 +1,5 @@
 package org.example;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -15,7 +16,7 @@ import java.util.regex.Pattern;
 public class WebClient {
     private static final int CONNECT_TIMEOUT_MS = 10_000;
     private static final int READ_TIMEOUT_MS = 15_000;
-    private static final int MAX_BYTES = 5 * 1024 * 1024; // 5 MB
+    private static final int MAX_BYTES = 5 * 1024 * 1024;
 
     public String descargarHTML(URL url) throws IOException {
         if (url == null) {
@@ -42,7 +43,8 @@ public class WebClient {
         }
 
         String contentType = conn.getContentType();
-        if (contentType != null && !contentType.toLowerCase(Locale.ROOT).contains("text/html")
+        if (contentType != null
+                && !contentType.toLowerCase(Locale.ROOT).contains("text/html")
                 && !contentType.toLowerCase(Locale.ROOT).contains("xhtml")) {
             throw new IOException("El contenido no es HTML. Content-Type: " + contentType);
         }
@@ -85,7 +87,7 @@ public class WebClient {
                     return Charset.forName(nombreCharset);
                 }
             } catch (Exception ignored) {
-                // Caer en UTF-8 por defecto
+
             }
         }
         return StandardCharsets.UTF_8;
